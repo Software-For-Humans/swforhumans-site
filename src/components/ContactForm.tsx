@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
+import { RECEPTIONIST_URL } from "@/lib/services";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -81,7 +82,29 @@ export function ContactForm({ onClose }: { onClose: () => void }) {
     if (status !== "idle") return;
     setStatus("sending");
     try {
-      if (WEB3FORMS_KEY) {
+      // 1) Our own CRM (AI triage + push to Lew's phone), when deployed.
+      let saved = false;
+      if (RECEPTIONIST_URL) {
+        try {
+          const res = await fetch(`${RECEPTIONIST_URL}/api/crm/ingest`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              account: "swforhumans",
+              name,
+              email,
+              message: subject ? `${subject}\n\n${message}` : message,
+              website: "", // honeypot, always empty for real visitors
+            }),
+          });
+          saved = res.ok;
+        } catch {
+          saved = false;
+        }
+      }
+      if (saved) {
+        // done
+      } else if (WEB3FORMS_KEY) {
         const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: {
