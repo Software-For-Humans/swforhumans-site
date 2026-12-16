@@ -3,6 +3,7 @@ import { HamburgerMenu } from "@/components/HamburgerMenu";
 import { MobileBrandMark } from "@/components/MobileBrandMark";
 import { MobileNavBackdrop } from "@/components/MobileNavBackdrop";
 import { PageLoader } from "@/components/PageLoader";
+import { RECEPTIONIST_URL } from "@/lib/services";
 import "./globals.css";
 
 // Brand fonts loaded via @fontsource-style imports below in globals.css.
@@ -125,6 +126,16 @@ export default function RootLayout({
             `MobileNavBackdrop`. */}
         <HamburgerMenu />
         {children}
+        {/* AI receptionist chat bubble (served by the ai-receptionist app).
+            Only loads when NEXT_PUBLIC_RECEPTIONIST_URL is set at build time. */}
+        {RECEPTIONIST_URL && (
+          <script
+            src={`${RECEPTIONIST_URL}/widget.js`}
+            data-business="swforhumans"
+            data-label="Ask us"
+            async
+          />
+        )}
       </body>
     </html>
   );

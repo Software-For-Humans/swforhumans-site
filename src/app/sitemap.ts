@@ -9,6 +9,7 @@ const BASE = "https://swforhumans.com";
 // are intentionally excluded.
 const ROUTES = [
   "",
+  "/services",
   "/legal/terms",
   "/legal/privacy",
   "/legal/acceptable-use",

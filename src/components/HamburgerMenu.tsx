@@ -5,11 +5,13 @@ import Link from "next/link";
 import { ContactForm } from "./ContactForm";
 import { useChromeFreeZone } from "./useChromeFreeZone";
 
+// Absolute ("/#...") so the links also work from /services and /legal pages.
 const navItems = [
-  { label: "What we do", href: "#what-we-do" },
-  { label: "Products", href: "#products" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "What we do", href: "/#what-we-do" },
+  { label: "Services", href: "/services" },
+  { label: "Products", href: "/#products" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 /**
