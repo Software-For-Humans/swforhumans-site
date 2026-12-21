@@ -15,6 +15,7 @@ const ROUTES = [
   "/legal/acceptable-use",
   "/legal/dmca",
   "/legal/cookies",
+  "/legal/data-deletion",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

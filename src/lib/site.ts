@@ -60,4 +60,5 @@ export const legalLinks = [
   { label: "Acceptable Use", href: "/legal/acceptable-use" },
   { label: "DMCA Policy", href: "/legal/dmca" },
   { label: "Cookie Notice", href: "/legal/cookies" },
+  { label: "Data Deletion", href: "/legal/data-deletion" },
 ] as const;
